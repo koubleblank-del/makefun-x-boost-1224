@@ -12,7 +12,7 @@ if (!Array.isArray(data.posts) || data.posts.length < 1 || data.posts.length > 4
 }
 const seen = new Set<string>();
 for (const entry of data.posts) {
-  if (typeof entry !== "string" || !entry.startsWith("https://x.com/BlankKouble/status/")) {
+  if (typeof entry !== "string" || !/^https:\/\/x\.com\/BlankKouble\/status\/\d+$/.test(entry)) {
     throw new Error(`bad post link: ${String(entry)}`);
   }
   if (seen.has(entry)) throw new Error(`duplicate post link: ${entry}`);
